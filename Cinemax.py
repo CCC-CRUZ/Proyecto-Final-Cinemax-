@@ -96,6 +96,21 @@ reservas = {}
 
 
 # ==========================================
+# FUNCION AUXILIAR PARA VALIDAR NUMEROS
+# ==========================================
+
+def pedir_entero(mensaje):
+
+    while True:
+        entrada = input(mensaje)
+
+        try:
+            return int(entrada)
+        except ValueError:
+            print("Ingrese un numero valido.")
+
+
+# ==========================================
 # FUNCION PARA BUSCAR UNA FUNCION
 # ==========================================
 
@@ -148,7 +163,7 @@ def mostrar_asientos():
         print("Dia incorrecto.")
         return
 
-    sala = int(input("Ingrese el numero de sala: "))
+    sala = pedir_entero("Ingrese el numero de sala: ")
     horario = input("Ingrese el horario: ")
 
     funcion = buscar_funcion(dia, sala, horario)
@@ -189,7 +204,7 @@ def reservar_asiento():
         print("Dia incorrecto.")
         return
 
-    sala = int(input("Ingrese la sala: "))
+    sala = pedir_entero("Ingrese la sala: ")
     horario = input("Ingrese el horario: ")
 
     funcion = buscar_funcion(dia, sala, horario)
@@ -275,7 +290,7 @@ def cancelar_reserva():
         print("Dia incorrecto.")
         return
 
-    sala = int(input("Ingrese la sala: "))
+    sala = pedir_entero("Ingrese la sala: ")
     horario = input("Ingrese el horario: ")
 
     funcion = buscar_funcion(dia, sala, horario)
@@ -382,7 +397,7 @@ while opcion != 6:
     print("5. Ver disponibilidad")
     print("6. Salir")
 
-    opcion = int(input("\nSeleccione una opcion: "))
+    opcion = pedir_entero("\nSeleccione una opcion: ")
 
     if opcion == 1:
 
